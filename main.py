@@ -1,5 +1,6 @@
 """Command-line Employee Management System with CSV-backed storage."""
 import csv
+import math
 from pathlib import Path
 
 DATA_FILE = Path(__file__).with_name("employee.txt")
@@ -39,14 +40,21 @@ def collect_employee():
     if not name or not designation:
         print("Name and designation cannot be empty.")
         return None
+
     try:
         salary = float(input("Monthly salary: ").strip())
         experience = float(input("Years of experience: ").strip())
-        if salary < 0 or experience < 0:
+        if (
+            not math.isfinite(salary)
+            or not math.isfinite(experience)
+            or salary < 0
+            or experience < 0
+        ):
             raise ValueError
     except ValueError:
-        print("Please enter valid non-negative numbers for salary and experience.")
+        print("Enter valid, finite, non-negative numbers for salary and experience.")
         return None
+
     return {
         "name": name,
         "designation": designation,
@@ -68,13 +76,17 @@ def add_employee():
 def update_employee():
     employees = load_employees()
     name = input("Enter the employee name to update: ").strip()
-    matches = [i for i, item in enumerate(employees) if item["name"].casefold() == name.casefold()]
+    matches = [
+        index for index, item in enumerate(employees)
+        if item["name"].casefold() == name.casefold()
+    ]
     if not matches:
         print("Employee not found.")
         return
     if len(matches) > 1:
         print("More than one employee has that name. Please use a unique name before updating.")
         return
+
     updated = collect_employee()
     if updated is None:
         return
