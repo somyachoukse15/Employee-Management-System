@@ -1,24 +1,35 @@
 # Employee Management System
 
-A lightweight, command-line Python application for managing employee records. This program performs basic CRUD (Create, Read, Update, Delete) operations and stores data persistently in a local text file.
+A beginner-friendly command-line Python application for maintaining employee records.
 
 ## Features
 
-* **View Employee Details:** Displays a list of all currently saved employee records.
-* **Add Employee Details:** Add a new employee by entering their Name, Designation, Monthly Salary, and Years of Experience.
-* **Update Employee Details:** Search for an existing employee by name and overwrite their information with updated details.
-* **Remove Employee Details:** Search for an employee by name and delete their record from the system.
-* **Persistent Storage:** All data is saved locally to an `employee.txt` file so information is not lost between sessions.
+- View all employee records
+- Add, update and remove employee details
+- Store records locally in `employee.txt`
+- Validate required text fields and numeric salary/experience values
+- Handle missing records and invalid menu choices
 
-## Prerequisites
+## Employee fields
 
-* **Python 3.x** installed on your machine. No external libraries or dependencies are required.
+- Name
+- Designation
+- Monthly salary
+- Years of experience
 
-## How to Run
+## Requirements
 
-1. Save the script to a Python file, for example: `main.py`.
-2. Open your terminal or command prompt.
-3. Navigate to the folder containing your script.
-4. Execute the script using Python:
-   ```bash
-   python main.py
+- Python 3.8 or newer
+- No third-party packages
+
+## Run
+
+```bash
+python main.py
+```
+
+The application creates or updates `employee.txt` in the same folder when records are saved. Keep this file private if it contains real employee information; use fictional data when demonstrating the project publicly.
+
+## Learning outcomes
+
+This project practises functions, loops, conditionals, input validation, CSV file handling and basic CRUD operations.
